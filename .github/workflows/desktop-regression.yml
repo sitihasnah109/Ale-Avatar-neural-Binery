@@ -1,0 +1,21 @@
+name: HumanALE desktop regression tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - fix/glass-acrylic-chat-panel
+
+jobs:
+  desktop-pointer-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run desktop pointer regression tests
+        run: node --test tests/desktop-widget.test.cjs
